@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { Story } from '../lib/content';
+import { formatDate } from '../lib/stories';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  story: Story;
+}
+
+const { story } = Astro.props;
+const { data } = story;
+const href = withBase(`/stories/${story.id}/`);
+---
+
+<article class="card">
+  <a href={href} class="card-link">
+    <Image
+      src={data.hero}
+      alt={data.heroAlt}
+      widths={[400, 800]}
+      sizes="(min-width: 720px) 360px, 100vw"
+    />
+    <div class="card-body">
+      <p class="eyebrow">
+        {data.pillar} · {data.charity.city}
+      </p>
+      <h2>{data.title}</h2>
+      <p>{data.summary}</p>
+      <p class="muted">
+        <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+        {data.draft && <span class="badge">Draft</span>}
+      </p>
+    </div>
+  </a>
+</article>

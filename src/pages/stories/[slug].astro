@@ -1,0 +1,133 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShareButtons from '../../components/ShareButtons.tsx';
+import { getVisibleStories, type Story } from '../../lib/content';
+import { SITE } from '../../lib/site';
+import { formatDate, readingMinutes } from '../../lib/stories';
+import { withBase } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const stories = await getVisibleStories();
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+interface Props {
+  story: Story;
+}
+
+const { story } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = await getImage({ src: data.hero, width: 1200, format: 'jpg' });
+const pinImage = await getImage({ src: data.pinImage ?? data.hero, width: 1000, format: 'jpg' });
+const pinImageUrl = new URL(pinImage.src, Astro.site).toString();
+const minutes = readingMinutes(story.body ?? '');
+const helpLinks = [
+  data.charity.donateUrl && { href: data.charity.donateUrl, label: 'Donate' },
+  data.charity.volunteerUrl && { href: data.charity.volunteerUrl, label: 'Volunteer' },
+  data.charity.website && { href: data.charity.website, label: 'Visit their website' },
+  data.event?.url && { href: data.event.url, label: 'Event details' },
+].filter((l): l is { href: string; label: string } => Boolean(l));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.summary,
+  image: [new URL(ogImage.src, Astro.site).toString()],
+  datePublished: data.publishDate.toISOString(),
+  ...(data.updatedDate && { dateModified: data.updatedDate.toISOString() }),
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  about: {
+    '@type': 'NGO',
+    name: data.charity.name,
+    ...(data.charity.website && { url: data.charity.website }),
+    address: { '@type': 'PostalAddress', addressLocality: data.charity.city, addressRegion: 'TX' },
+  },
+  mainEntityOfPage: pageUrl,
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  image={ogImage.src}
+  imageAlt={data.heroAlt}
+  type="article"
+  publishedTime={data.publishDate}
+  modifiedTime={data.updatedDate}
+  jsonLd={jsonLd}
+>
+  <article class="story">
+    {data.draft && <p class="badge">Draft: not visible on the live site</p>}
+    <header>
+      <p class="eyebrow">
+        {data.pillar} · {data.charity.name} · {data.charity.city}
+      </p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <p class="muted">
+        <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+        {` · ${minutes} min read`}
+      </p>
+    </header>
+
+    <figure>
+      <Image
+        src={data.hero}
+        alt={data.heroAlt}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 800px) 760px, 100vw"
+        loading="eager"
+        data-pin-media={pinImageUrl}
+        data-pin-description={data.summary}
+      />
+      {data.credit && <figcaption>Photo: {data.credit}</figcaption>}
+    </figure>
+
+    {data.event && (
+      <aside class="event" aria-label="Event">
+        <h2>{data.event.name}</h2>
+        <p>
+          <time datetime={data.event.date.toISOString()}>{formatDate(data.event.date)}</time>
+          {data.event.location && <> · {data.event.location}</>}
+        </p>
+      </aside>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {helpLinks.length > 0 && (
+      <section class="help" aria-labelledby="help-heading">
+        <h2 id="help-heading">How to help {data.charity.name}</h2>
+        <ul>
+          {helpLinks.map((l) => (
+            <li>
+              <a href={l.href} rel="noopener">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <ShareButtons
+      client:visible
+      pageUrl={pageUrl}
+      imageUrl={pinImageUrl}
+      description={data.summary}
+    />
+
+    <p>
+      <a href={withBase('/')}>&larr; More stories</a>
+    </p>
+  </article>
+</BaseLayout>

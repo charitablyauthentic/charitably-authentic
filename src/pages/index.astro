@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { getVisibleStories } from '../lib/content';
+import { SITE } from '../lib/site';
+import { withBase } from '../lib/urls';
+
+const stories = await getVisibleStories();
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <h1>{SITE.tagline}</h1>
+    <p class="lede">
+      This is a place for the small charities: the food pantry run out of a church basement, the
+      weekend clothing drive, the volunteers nobody writes about. We start in {SITE.region} and
+      share their stories, in their words, with their permission.
+    </p>
+  </section>
+
+  {stories.length > 0 ? (
+    <section aria-label="Stories" class="grid">
+      {stories.map((story) => (
+        <StoryCard story={story} />
+      ))}
+    </section>
+  ) : (
+    <section class="empty">
+      <h2>The first stories are on their way</h2>
+      <p>
+        We are reaching out to small charities around {SITE.region} now. If you run or volunteer
+        with one, <a href={withBase('/share-your-story/')}>we would love to hear from you</a>.
+      </p>
+    </section>
+  )}
+</BaseLayout>
