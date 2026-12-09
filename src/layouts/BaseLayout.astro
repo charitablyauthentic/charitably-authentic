@@ -58,6 +58,13 @@ const nav = [
     <footer class="site-footer">
       <div class="container">
         <p>{SITE.tagline}</p>
+        {SITE.pinterestUrl && (
+          <p>
+            <a href={SITE.pinterestUrl} rel="me noopener" target="_blank">
+              Follow along on Pinterest
+            </a>
+          </p>
+        )}
         <p class="muted">
           Stories shared with permission from the charities featured. &copy;{' '}
           {`${year} ${SITE.name}`}.

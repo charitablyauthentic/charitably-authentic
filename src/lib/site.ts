@@ -7,7 +7,7 @@ export const SITE = {
   region: 'Dallas-Fort Worth, Texas',
   locale: 'en_US',
   /** Public contact address for charities. Set before launch; leave empty to hide email links. */
-  contactEmail: '',
+  contactEmail: 'beltenlyor@gmail.com',
   /** Public Pinterest profile URL. Set once the account is live. */
-  pinterestUrl: '',
+  pinterestUrl: 'https://www.pinterest.com/charitablyauthentic/',
 } as const;
