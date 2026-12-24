@@ -42,6 +42,16 @@ Node 22 (see `.nvmrc`).
 
 Never put anyone's personal name in site copy unless they have agreed to it in writing.
 
+## Guides
+
+Practical how-to pages at `/guides/<slug>/`, built for Pinterest pins to land on.
+
+1. Add the title, summary and `draft: true` to `src/lib/guides.ts`.
+2. Write the page in `src/guides/<slug>.astro` and register it in `src/pages/guides/[slug].astro`.
+3. Put photos in `src/assets/guides/` and list them, with credits, in `src/guides/photos.ts`.
+4. Review with `npm run dev`, then set `draft: false` to publish. Drafts never appear on the live
+   site, and the Guides link in the menu shows up once one guide is live.
+
 ## SEO and Pinterest
 
 Each story page has a canonical URL, Open Graph tags (Pinterest reads these), Article JSON-LD,

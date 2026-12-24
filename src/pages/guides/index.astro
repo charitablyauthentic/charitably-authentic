@@ -1,0 +1,28 @@
+---
+import '../../styles/guides.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guides } from '../../lib/content';
+---
+
+<BaseLayout
+  title="Guides"
+  description="Plain, practical guides for small charities and the people who want to help them."
+>
+  <header class="field page-head">
+    <div class="container">
+      <h1>Guides</h1>
+      <p class="lead">
+        Plain, practical help for small charities, and for anyone who wants to do something useful
+        this weekend.
+      </p>
+    </div>
+  </header>
+  <div class="container section guide-cards">
+    {guides.length > 0 ? (
+      guides.map((guide) => <GuideCard guide={guide} heading="h2" />)
+    ) : (
+      <p class="lead">The first guides are on their way.</p>
+    )}
+  </div>
+</BaseLayout>

@@ -24,7 +24,7 @@ export default function ShareButtons({ pageUrl, imageUrl, description }: Props) 
   return (
     <div className="share">
       <a
-        className="button"
+        className="button secondary"
         href={buildPinUrl({ pageUrl, imageUrl, description })}
         target="_blank"
         rel="noopener noreferrer"

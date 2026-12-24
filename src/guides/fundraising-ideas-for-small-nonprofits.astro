@@ -1,0 +1,218 @@
+---
+import GuideLink from '../components/GuideLink.astro';
+import GuidePhoto from '../components/GuidePhoto.astro';
+import { photos } from './photos';
+
+const p = photos['fundraising-ideas-for-small-nonprofits'];
+
+const ideas = [
+  {
+    id: 'ask',
+    name: 'Ask for one specific thing',
+    people: '1',
+    cost: 'Nothing',
+    time: 'An evening',
+  },
+  {
+    id: 'match',
+    name: 'Find one person to match gifts',
+    people: '1',
+    cost: 'Nothing',
+    time: 'A week or two',
+  },
+  {
+    id: 'monthly',
+    name: 'Start a small monthly club',
+    people: '1',
+    cost: 'Nothing',
+    time: 'Ongoing',
+  },
+  { id: 'birthday', name: 'Borrow a birthday', people: '1', cost: 'Nothing', time: 'A week' },
+  {
+    id: 'restaurant',
+    name: 'Restaurant night',
+    people: '1 or 2',
+    cost: 'Nothing',
+    time: 'One evening',
+  },
+  { id: 'bake', name: 'Bake sale', people: '4 to 8', cost: 'Ingredients', time: 'A morning' },
+  { id: 'yard', name: 'Yard sale', people: '4 to 8', cost: 'Signs', time: 'A Saturday' },
+  {
+    id: 'plants',
+    name: 'Plant sale',
+    people: '3 to 6',
+    cost: 'Pots and soil',
+    time: 'A spring morning',
+  },
+  { id: 'soup', name: 'Soup supper', people: '5 to 10', cost: 'Groceries', time: 'One evening' },
+  {
+    id: 'giving-day',
+    name: 'Local giving day',
+    people: '1 or 2',
+    cost: 'Nothing',
+    time: 'One day a year',
+  },
+];
+---
+
+<section id="start" class="container section">
+  <div class="guide-intro">
+    <h2>Pick by what you have</h2>
+    <p class="lead">
+      Short on people? Start at the top. The people and time are rough estimates, so adjust them for
+      your group.
+    </p>
+  </div>
+  <div class="table-wrap">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th scope="col">Idea</th>
+          <th scope="col">People</th>
+          <th scope="col">Up-front cost</th>
+          <th scope="col">Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ideas.map((idea) => (
+          <tr>
+            <th scope="row">
+              <a href={`#${idea.id}`}>{idea.name}</a>
+            </th>
+            <td data-label="People">{idea.people}</td>
+            <td data-label="Up-front cost">{idea.cost}</td>
+            <td data-label="Time">{idea.time}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="well">
+  <div class="container guide-split">
+    <div class="prose">
+      <h2>Four you can do from the kitchen table</h2>
+      <h3 id="ask">Ask for one specific thing</h3>
+      <p>
+        “Please support our mission” is easy to scroll past. “We need 40 pairs of kids’ socks by
+        Friday” isn’t. Name the thing, the number and the day. When you get it, post a photo and say
+        so.
+      </p>
+      <h3 id="match">Find one person to match gifts</h3>
+      <p>
+        Ask a steady supporter or a local shop to match every gift for one week, up to an amount
+        they’re happy with. Now everybody else’s ten dollars is twenty, and there’s a reason to give
+        today.
+      </p>
+      <p>
+        Then add a line to your thank-you emails asking people to check whether their employer
+        matches gifts too. Many do,{' '}
+        <a href="https://www.charitynavigator.org/about-us/charity-resources/corporate-matching-gifts-for-small-nonprofits/">
+          usually dollar for dollar
+        </a>
+        , and plenty of people have never looked.
+      </p>
+      <h3 id="monthly">Start a small monthly club</h3>
+      <p>
+        Ten people giving $10 a month is $1,200 a year, and you can plan around it. Give the club a
+        plain name and send a short note each month about what the money did. Two sentences and a
+        photo will do.
+      </p>
+      <h3 id="birthday">Borrow a birthday</h3>
+      <p>
+        Ask a volunteer to swap birthday presents for donations. Write the post for them so all they
+        have to do is share it. Their friends have probably never heard of you, which is the point.
+      </p>
+    </div>
+    <GuidePhoto photo={p.note} class="guide-split-photo" sizes="(min-width: 60rem) 38vw, 100vw" />
+  </div>
+</section>
+
+<section class="container section guide-split guide-split--flip">
+  <GuidePhoto photo={p.yard} class="guide-split-photo" sizes="(min-width: 60rem) 38vw, 100vw" />
+  <div class="prose">
+    <h2>Four for a free Saturday</h2>
+    <h3 id="bake">Bake sale</h3>
+    <p>
+      It’s an old idea because it works. Pricing and signs make more difference than the recipes do,
+      so we wrote <GuideLink slug="bake-sale-ideas">a whole guide to bake sales</GuideLink>.
+    </p>
+    <h3 id="yard">Yard sale</h3>
+    <p>
+      Ask ten households for one box each. Price with colored stickers so nobody has to write tags,
+      and put a jar out for people who only want to give. Decide before you start where the
+      leftovers go, or they’ll end up in somebody’s garage.
+    </p>
+    <h3 id="plants">Plant sale</h3>
+    <p>
+      Gardeners always have too much of something. In early spring, ask them to pot up what they’re
+      dividing anyway. Write the plant’s name and how much sun it wants on every pot.
+    </p>
+    <h3 id="soup">Soup supper</h3>
+    <p>
+      Three big pots, bread, a borrowed hall. Charge a flat price at the door. Have one person talk
+      for three minutes about what you do, and then let everyone eat.
+    </p>
+  </div>
+</section>
+
+<section class="well">
+  <div class="container guide-columns">
+    <h2>Two that borrow someone else’s crowd</h2>
+    <div class="prose">
+      <h3 id="restaurant">Restaurant night</h3>
+      <p>
+        You bring the customers, the restaurant gives back a share of what they spend. Chains often
+        give{' '}
+        <a href="https://www.weareteachers.com/restaurants-that-do-school-fundraisers/">
+          somewhere around 15 to 25 percent
+        </a>
+        . Read the terms first. Some set a minimum, like{' '}
+        <a href="https://community.chipotle.com/resources/chipotle-fundraisers-101/what-percent-of-qualifying-purchases-does-chipotle-give-back-through-our-fundraising-program/">
+          Chipotle’s $150 in sales
+        </a>
+        , and some only count orders that mention you. Ask the family-owned place down the street
+        too.
+      </p>
+    </div>
+    <div class="prose">
+      <h3 id="giving-day">Local giving day</h3>
+      <p>
+        Many areas have one day a year when everyone gives at once. Around Dallas and Fort Worth
+        it’s North Texas Giving Day.{' '}
+        <a href="https://www.northtexasgivingday.org/p/registration">Signing up is free</a>, and
+        registration for 2027 is open now. Look for the one near you if you’re somewhere else.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container section guide-columns">
+  <h2>Before you sell a raffle ticket</h2>
+  <div class="prose">
+    <p>
+      Raffles count as gambling in a lot of places, so there are rules. In Texas,{' '}
+      <a href="https://texasattorneygeneral.gov/divisions/charitable-trusts/charitable-raffles-and-casinopoker-nights">
+        the Attorney General’s page
+      </a>{' '}
+      spells them out. The short version:
+    </p>
+  </div>
+  <ul class="rows">
+    <li>A 501(c) nonprofit has to be at least three years old to hold one.</li>
+    <li>Four raffles a year is the limit.</li>
+    <li>No cash prizes.</li>
+    <li>Each ticket shows your name and address, the price, the prizes and the drawing date.</li>
+  </ul>
+</section>
+
+<section class="leaf-band">
+  <div class="container leaf-band-inner">
+    <h2>Whatever you try, say thank you that week</h2>
+    <p class="lead">
+      Use their name. Tell them what the money is going toward. A short note by hand is worth the
+      stamp.
+    </p>
+  </div>
+</section>

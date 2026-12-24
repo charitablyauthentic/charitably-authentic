@@ -1,0 +1,21 @@
+---
+/** Links to another guide, or shows plain text while that guide is still a draft. */
+import { guides } from '../lib/content';
+import type { GuideSlug } from '../lib/guides';
+import { withBase } from '../lib/urls';
+
+interface Props {
+  slug: GuideSlug;
+}
+
+const { slug } = Astro.props;
+const live = guides.some((g) => g.slug === slug);
+---
+
+{live ? (
+  <a href={withBase(`/guides/${slug}/`)}>
+    <slot />
+  </a>
+) : (
+  <slot />
+)}

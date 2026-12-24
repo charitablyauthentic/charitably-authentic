@@ -1,0 +1,24 @@
+---
+import { photos } from '../guides/photos';
+import type { Guide } from '../lib/guides';
+import { withBase } from '../lib/urls';
+import GuidePhoto from './GuidePhoto.astro';
+
+interface Props {
+  guide: Guide;
+  /** h2 on the guides page, h3 under another heading. */
+  heading?: 'h2' | 'h3';
+}
+
+const { guide, heading: Heading = 'h3' } = Astro.props;
+---
+
+<article class="card guide-card">
+  <a href={withBase(`/guides/${guide.slug}/`)} class="card-link">
+    <GuidePhoto photo={photos[guide.slug].hero} sizes="(min-width: 60rem) 45vw, 100vw" />
+    <div class="card-body">
+      <Heading>{guide.title}</Heading>
+      <p>{guide.summary}</p>
+    </div>
+  </a>
+</article>

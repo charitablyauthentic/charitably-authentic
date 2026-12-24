@@ -10,68 +10,73 @@ const updated = 'December 9, 2026';
   title="Terms of service"
   description={`Terms for using the ${SITE.name} website and publishing tool.`}
 >
-  <article class="prose narrow">
-    <h1>Terms of service</h1>
-    <p class="muted">Last updated {updated}</p>
-
-    <p>
-      These terms cover the {SITE.name} website and the private tool we use to publish our stories
-      to our own social media accounts. By using this site you agree to them.
-    </p>
-
-    <h2>What we do</h2>
-    <p>
-      We share stories about small, local charities to bring them some attention. We don't collect
-      donations, sell anything, or act on any charity's behalf. Links to donate or volunteer go
-      straight to the charity.
-    </p>
-
-    <h2>Content</h2>
-    <ul>
-      <li>
-        Stories, photos and videos are shared with each charity's permission. The charities keep
-        ownership of their names, logos and media.
-      </li>
-      <li>
-        You're welcome to share or pin our pages. Please don't reuse the photos or text elsewhere
-        without asking.
-      </li>
-      <li>
-        We try hard to be accurate. If something is wrong, tell us and we will fix it or take it
-        down.
-      </li>
-    </ul>
-
-    <h2>Our publishing tool</h2>
-    <p>
-      The tool is for our own use only. It publishes to accounts owned by {SITE.name}, follows each
-      platform's developer terms and policies, and is not available to other users. How it handles
-      data is described in our <a href={withBase('/privacy/')}>privacy policy</a>.
-    </p>
-
-    <h2>Other websites</h2>
-    <p>
-      We link to charities and to platforms like Pinterest and TikTok. We aren't responsible for
-      their content or how they handle your information.
-    </p>
-
-    <h2>No warranty</h2>
-    <p>
-      This site is provided as is. Before giving money or time to any organization, please check it
-      out for yourself. To the extent the law allows, we aren't liable for losses that come from
-      using this site or the sites it links to.
-    </p>
-
-    <h2>Changes</h2>
-    <p>If these terms change, we will update this page and the date at the top.</p>
-
-    <h2>Contact</h2>
-    {SITE.contactEmail ? (
+  <article>
+    <header class="field page-head page-head--short">
+      <div class="container">
+        <h1>Terms of service</h1>
+        <p>Last updated {updated}</p>
+      </div>
+    </header>
+    <div class="container legal">
       <p>
-        <a href={`mailto:${SITE.contactEmail}?subject=Terms`}>{SITE.contactEmail}</a>
+        These terms cover the {SITE.name} website and the private tool we use to publish our stories
+        to our own social media accounts. By using this site you agree to them.
       </p>
-    ) : (
-      <p class="muted">Contact details coming soon.</p>
-    )}
+
+      <h2>What we do</h2>
+      <p>
+        We share stories about small, local charities to bring them some attention. We don’t collect
+        donations, sell anything, or act on any charity’s behalf. Links to donate or volunteer go
+        straight to the charity.
+      </p>
+
+      <h2>Content</h2>
+      <ul>
+        <li>
+          Stories, photos and videos are shared with each charity’s permission. The charities keep
+          ownership of their names, logos and media.
+        </li>
+        <li>
+          You’re welcome to share or pin our pages. Please don’t reuse the photos or text elsewhere
+          without asking.
+        </li>
+        <li>
+          We try hard to be accurate. If something is wrong, tell us and we will fix it or take it
+          down.
+        </li>
+      </ul>
+
+      <h2>Our publishing tool</h2>
+      <p>
+        The tool is for our own use only. It publishes to accounts owned by {SITE.name}, follows
+        each platform’s developer terms and policies, and is not available to other users. How it
+        handles data is described in our <a href={withBase('/privacy/')}>privacy policy</a>.
+      </p>
+
+      <h2>Other websites</h2>
+      <p>
+        We link to charities and to platforms like Pinterest and TikTok. We aren’t responsible for
+        their content or how they handle your information.
+      </p>
+
+      <h2>No warranty</h2>
+      <p>
+        This site is provided as is. Before giving money or time to any organization, please check
+        it out for yourself. To the extent the law allows, we aren’t liable for losses that come
+        from using this site or the sites it links to.
+      </p>
+
+      <h2>Changes</h2>
+      <p>If these terms change, we will update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      {SITE.contactEmail ? (
+        <p>
+          <a href={`mailto:${SITE.contactEmail}?subject=Terms`}>{SITE.contactEmail}</a>
+        </p>
+      ) : (
+        <p>Contact details coming soon.</p>
+      )}
+    </div>
   </article>
 </BaseLayout>

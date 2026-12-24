@@ -4,10 +4,12 @@ import { withBase } from '../lib/urls';
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found.">
-  <section class="narrow">
-    <h1>We couldn't find that page</h1>
-    <p>
-      <a href={withBase('/')}>Back to the stories</a>
-    </p>
+  <section class="field page-head page-head--full">
+    <div class="container">
+      <h1>We couldn’t find that page</h1>
+      <a class="button" href={withBase('/')}>
+        Back to the stories
+      </a>
+    </div>
   </section>
 </BaseLayout>

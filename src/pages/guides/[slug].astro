@@ -1,0 +1,129 @@
+---
+import '../../styles/guides.css';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import GuidePhoto from '../../components/GuidePhoto.astro';
+import ShareButtons from '../../components/ShareButtons.tsx';
+import BakeSale from '../../guides/bake-sale-ideas.astro';
+import Fundraising from '../../guides/fundraising-ideas-for-small-nonprofits.astro';
+import CarePackage from '../../guides/homeless-care-package-ideas.astro';
+import { photos, type Photo } from '../../guides/photos';
+import { guides } from '../../lib/content';
+import type { Guide, GuideSlug } from '../../lib/guides';
+import { SITE } from '../../lib/site';
+import { formatDate } from '../../lib/stories';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+interface Props {
+  guide: Guide;
+}
+
+const bodies: Record<GuideSlug, typeof BakeSale> = {
+  'fundraising-ideas-for-small-nonprofits': Fundraising,
+  'bake-sale-ideas': BakeSale,
+  'homeless-care-package-ideas': CarePackage,
+};
+
+const { guide } = Astro.props;
+const Body = bodies[guide.slug];
+const guidePhotos = photos[guide.slug];
+const credits = Object.values<Photo>(guidePhotos).map((photo) => photo.credit);
+const others = guides.filter((g) => g.slug !== guide.slug);
+const checked = new Date(guide.checked);
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = await getImage({ src: guidePhotos.hero.src, width: 1200, format: 'jpg' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.summary,
+  image: [ogImageUrl],
+  dateModified: checked.toISOString(),
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: pageUrl,
+};
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.summary}
+  image={ogImage.src}
+  imageAlt={guidePhotos.hero.alt}
+  type="article"
+  modifiedTime={checked}
+  jsonLd={jsonLd}
+>
+  <article class="guide">
+    <header class="guide-head">
+      <div class="container guide-head-inner">
+        <div class="guide-head-text">
+          <h1 class="display-s">{guide.title}</h1>
+          <p class="lead">{guide.summary}</p>
+          <a class="button" href="#start">
+            {guide.action}
+          </a>
+          {guide.draft && <p class="badge">Draft: not visible on the live site</p>}
+        </div>
+        <GuidePhoto
+          photo={guidePhotos.hero}
+          class="guide-head-photo"
+          sizes="(min-width: 60rem) 50vw, 100vw"
+          pin={{ media: ogImageUrl, description: guide.summary }}
+          eager
+        />
+      </div>
+    </header>
+
+    <Body />
+
+    <div class="container guide-end">
+      <ShareButtons
+        client:visible
+        pageUrl={pageUrl}
+        imageUrl={ogImageUrl}
+        description={guide.summary}
+      />
+      <p class="guide-checked">
+        Facts last checked <time datetime={guide.checked}>{formatDate(checked)}</time>.
+      </p>
+    </div>
+
+    {others.length > 0 && (
+      <section class="well">
+        <div class="container">
+          <h2>More guides</h2>
+          <div class="guide-cards">
+            {others.map((other) => (
+              <GuideCard guide={other} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <div class="container photo-credits" data-credits>
+      <p>Photographs, cropped to fit:</p>
+      <ul>
+        {credits.map(({ subject, by, url, license }) => (
+          <li>
+            {url ? <a href={url}>{subject}</a> : subject}, {by}
+            {license && (
+              <Fragment>
+                {' '}
+                (<a href={license.url}>{license.name}</a>)
+              </Fragment>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import Mark from '../components/Mark.astro';
 import Seo from '../components/Seo.astro';
+import { guides } from '../lib/content';
 import { SITE } from '../lib/site';
 import { withBase } from '../lib/urls';
 
@@ -11,9 +13,12 @@ const props = Astro.props;
 const year = new Date().getFullYear();
 const nav = [
   { href: withBase('/'), label: 'Stories' },
+  ...(guides.length > 0 ? [{ href: withBase('/guides/'), label: 'Guides' }] : []),
   { href: withBase('/about/'), label: 'About' },
   { href: withBase('/share-your-story/'), label: 'For charities' },
 ];
+const here = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => href.replace(/\/$/, '') === here;
 ---
 
 <!doctype html>
@@ -39,36 +44,44 @@ const nav = [
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={withBase('/')}>
+          <Mark class="brand-mark" />
           {SITE.name}
         </a>
         <nav aria-label="Main">
           <ul>
             {nav.map((item) => (
               <li>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
       </div>
     </header>
-    <main id="main" class="container">
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="container">
-        <p>{SITE.tagline}</p>
-        {SITE.pinterestUrl && (
-          <p>
-            <a href={SITE.pinterestUrl} rel="me noopener" target="_blank">
-              Follow along on Pinterest
-            </a>
-          </p>
-        )}
-        <p class="muted">
-          <a href={withBase('/privacy/')}>Privacy</a> · <a href={withBase('/terms/')}>Terms</a>
-        </p>
-        <p class="muted">
+      <div class="container footer-inner">
+        <p class="footer-line">{SITE.tagline}</p>
+        <ul class="footer-links">
+          {SITE.pinterestUrl && (
+            <li>
+              <a href={SITE.pinterestUrl} rel="me noopener" target="_blank">
+                Follow along on Pinterest
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={withBase('/privacy/')}>Privacy</a>
+          </li>
+          <li>
+            <a href={withBase('/terms/')}>Terms</a>
+          </li>
+        </ul>
+        <p class="footer-legal">
           Stories shared with permission from the charities featured. &copy;{' '}
           {`${year} ${SITE.name}`}.
         </p>

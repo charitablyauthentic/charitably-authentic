@@ -1,0 +1,472 @@
+/* Hallmark · shape: Long Document with tables and lists · genre: editorial · job: read · theme: brand · system: design.md
+ * hero: Stage, the text on the field and a photo beside it · nav and footer: shared with the site · signature: the hand-lettered-size signs, price table and tick list a reader can use
+ * imagery: photographs, free licences first and generated where none fit, credited on the page · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a list of tips could sit on any site; the usable parts (table, signs, checklist) lead instead */
+/* Hallmark · dismissed 58 · these are how-to guides people read and print, so the text runs past the landing-page budget */
+/* Hallmark · dismissed F6 · .guide-table sets tabular figures for the price cells too */
+/* Hallmark · dismissed F4 · one button recipe, recolored where it sits on the terracotta */
+
+/* Head */
+.guide-head {
+  background: var(--color-field);
+  color: var(--color-on-field);
+}
+
+.guide-head :focus-visible {
+  outline-color: var(--color-on-field);
+}
+
+.guide-head-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.guide-head h1 {
+  max-width: 14ch;
+}
+
+.guide-head .lead {
+  max-width: 36ch;
+  margin-block: var(--space-lg) var(--space-xl);
+}
+
+.guide-head .button {
+  border-color: var(--color-on-field);
+  background: var(--color-on-field);
+  color: var(--color-ink);
+}
+
+.guide-head .button:hover {
+  background: var(--color-paper-3);
+}
+
+.guide-head .badge {
+  margin-top: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+/* Photos */
+.guide-photo {
+  width: 100%;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.guide-head-photo {
+  height: min(72svh, 640px);
+}
+
+.guide-split-photo {
+  position: sticky;
+  top: var(--space-xl);
+  aspect-ratio: 4 / 5;
+}
+
+.guide-wide {
+  height: auto;
+  aspect-ratio: 21 / 9;
+}
+
+.photo-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  padding-block: var(--space-xl);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.photo-credits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Section heads and layouts */
+.guide-intro {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.guide-split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.guide-split--flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.guide .prose h2 {
+  font-size: var(--text-section);
+}
+
+.guide .prose > h2 + * {
+  margin-top: var(--space-xl);
+}
+
+.guide .prose > h3 + p {
+  margin-top: var(--space-sm);
+}
+
+.guide .prose ul {
+  padding-left: var(--space-lg);
+}
+
+.guide .prose li + li {
+  margin-top: var(--space-xs);
+}
+
+.guide h3 {
+  scroll-margin-top: var(--space-xl);
+}
+
+.guide-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.guide-columns--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Two sections on the same paper share one gap. */
+.guide .section + .section {
+  padding-top: 0;
+}
+
+.guide-columns > h2 {
+  grid-column: 1 / -1;
+}
+
+.guide-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl);
+  margin-top: var(--space-2xl);
+  font-size: var(--text-lg);
+}
+
+.guide-pair h3 {
+  margin-bottom: var(--space-sm);
+}
+
+/* Tables */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-table :is(th, td) {
+  padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.guide-table thead th {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.guide-table--prices td:first-of-type {
+  color: var(--color-accent);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.guide-note {
+  max-width: 65ch;
+  margin-top: var(--space-xl);
+}
+
+/* Lists */
+.rows {
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-lg);
+  list-style: none;
+}
+
+.rows > * {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+}
+
+.rows--pairs {
+  grid-column: 1 / -1;
+}
+
+.rows--pairs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xs) var(--space-2xl);
+  padding-block: var(--space-lg);
+}
+
+.rows dt {
+  font-weight: 700;
+}
+
+.rows dd {
+  margin: 0;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-steps h3 {
+  margin-bottom: var(--space-sm);
+}
+
+/* Signs a reader can copy */
+.signs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sign {
+  display: grid;
+  place-content: center;
+  min-height: 280px;
+  margin-bottom: var(--space-md);
+  padding: var(--space-xl);
+  background: var(--color-field);
+  color: var(--color-on-field);
+  font: 700 var(--text-2xl) / 1.2 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.signs li:nth-child(2) .sign {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.signs li:nth-child(3) .sign {
+  background: var(--color-leaf);
+  color: var(--color-ink);
+}
+
+.sign .line {
+  display: block;
+}
+
+.script {
+  margin: var(--space-lg) 0 0;
+  padding-top: var(--space-lg);
+  border-top: 2px solid var(--color-ink);
+  font: 700 var(--text-xl) / 1.35 var(--font-display);
+}
+
+/* Checklist */
+.checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2xl);
+}
+
+.checklist-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+}
+
+.checklist fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checklist legend {
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  padding: 0 0 var(--space-sm);
+  border-bottom: 2px solid var(--color-accent);
+  font: 700 var(--text-title) / 1.2 var(--font-display);
+}
+
+.checklist label {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: var(--space-xs);
+  cursor: pointer;
+}
+
+.checklist input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  translate: 0 3px;
+  accent-color: var(--color-accent);
+}
+
+.checklist input:checked + span {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+/* End of a guide */
+.guide-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-2xl);
+}
+
+.guide-checked {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+}
+
+.well .guide-cards {
+  margin-top: var(--space-2xl);
+}
+
+.guide-card :is(h2, h3) {
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+@media (max-width: 60rem) {
+  .guide-head-inner,
+  .guide-split,
+  .guide-split--flip,
+  .guide-columns,
+  .guide-columns--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-head-inner {
+    gap: var(--space-xl);
+  }
+
+  .guide-head-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .guide-head-photo.guide-photo--square {
+    aspect-ratio: 1;
+  }
+
+  .guide-split-photo {
+    position: static;
+    aspect-ratio: 4 / 3;
+  }
+
+  .guide-wide {
+    aspect-ratio: 3 / 2;
+  }
+
+  .guide-steps,
+  .checklist-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .signs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sign {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 40rem) {
+  .guide-steps,
+  .guide-pair,
+  .guide-cards,
+  .checklist-groups,
+  .rows--pairs > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-pair {
+    gap: var(--space-xl);
+  }
+
+  /* Each table row becomes a short block, with its column names inline. */
+  .guide-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .guide-table tr {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .guide-table :is(tbody th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .guide-table td {
+    font-size: var(--text-md);
+  }
+
+  .guide-table td::before {
+    color: var(--color-muted);
+    font-size: var(--text-md);
+    font-weight: 400;
+    content: attr(data-label) ': ';
+  }
+}
+
+/* Printing gives just the checklist. */
+@media print {
+  body:has(.checklist) :is(.site-header, .site-footer, .guide > :not(.checklist)),
+  .checklist button {
+    display: none;
+  }
+
+  .checklist {
+    padding-block: 0;
+  }
+
+  .checklist-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

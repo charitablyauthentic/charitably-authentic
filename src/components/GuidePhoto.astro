@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../guides/photos';
+
+interface Props {
+  photo: Photo;
+  /** CSS `sizes` for the layout the photo sits in. */
+  sizes: string;
+  class?: string;
+  /** The first photo on the page loads straight away. */
+  eager?: boolean;
+  /** Absolute URL and text for Pinterest's save button. */
+  pin?: { media: string; description: string } | undefined;
+}
+
+const { photo, sizes, class: className, eager = false, pin } = Astro.props;
+---
+
+<Image
+  src={photo.src}
+  alt={photo.alt}
+  class:list={['guide-photo', photo.square && 'guide-photo--square', className]}
+  widths={[480, 800, 1200, 1600]}
+  sizes={sizes}
+  style={photo.position ? `object-position: ${photo.position}` : undefined}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  data-pin-media={pin?.media}
+  data-pin-description={pin?.description}
+/>

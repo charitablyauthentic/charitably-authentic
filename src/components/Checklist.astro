@@ -1,0 +1,38 @@
+---
+/** A list people can tick on screen or print on its own. */
+interface Props {
+  title: string;
+  groups: readonly { name: string; items: readonly string[] }[];
+}
+
+const { title, groups } = Astro.props;
+---
+
+<section class="container section checklist" aria-labelledby="checklist-title">
+  <div class="checklist-head">
+    <h2 id="checklist-title">{title}</h2>
+    <button type="button" class="button secondary" data-print hidden>
+      Print the checklist
+    </button>
+  </div>
+  <div class="checklist-groups">
+    {groups.map((group) => (
+      <fieldset>
+        <legend>{group.name}</legend>
+        {group.items.map((item) => (
+          <label>
+            <input type="checkbox" />
+            <span>{item}</span>
+          </label>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-print]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>

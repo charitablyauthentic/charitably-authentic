@@ -1,0 +1,27 @@
+---
+/** The heart-and-sprout logo, cut out so it can sit straight on the terracotta field. */
+interface Props {
+  class?: string;
+  /** Let the sprout grow once on load. */
+  grow?: boolean;
+}
+
+const { class: className, grow = false } = Astro.props;
+---
+
+<svg
+  class:list={['mark', className, { 'mark--grow': grow }]}
+  viewBox="240 140 520 670"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    class="mark-heart"
+    d="M500 800 C340 700 250 590 250 480 C250 390 315 335 390 335 C440 335 480 360 500 395 C520 360 560 335 610 335 C685 335 750 390 750 480 C750 590 660 700 500 800Z"
+  ></path>
+  <g class="mark-sprout">
+    <path class="mark-stem" d="M500 420 C500 330 500 280 505 210"></path>
+    <path class="mark-leaf" d="M503 290 C430 300 380 250 375 185 C445 180 500 220 503 290Z"></path>
+    <path class="mark-leaf" d="M507 245 C560 250 615 215 625 150 C560 145 510 180 507 245Z"></path>
+  </g>
+</svg>

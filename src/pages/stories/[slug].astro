@@ -64,70 +64,76 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <article class="story">
-    {data.draft && <p class="badge">Draft: not visible on the live site</p>}
-    <header>
-      <p class="eyebrow">
-        {data.pillar} · {data.charity.name} · {data.charity.city}
-      </p>
-      <h1>{data.title}</h1>
-      <p class="lede">{data.summary}</p>
-      <p class="muted">
-        <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
-        {` · ${minutes} min read`}
-      </p>
+    <header class="field page-head story-head">
+      <div class="container">
+        <h1 class="display-s">{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <ul class="facts">
+          <li>{data.pillar}</li>
+          <li>{data.charity.name}</li>
+          <li>{data.charity.city}</li>
+          <li>
+            <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+          </li>
+          <li>{`${minutes} min read`}</li>
+          {data.draft && <li class="badge">Draft: not visible on the live site</li>}
+        </ul>
+      </div>
     </header>
 
-    <figure>
+    <figure class="container story-photo">
       <Image
         src={data.hero}
         alt={data.heroAlt}
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 800px) 760px, 100vw"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 90rem) 1312px, 100vw"
         loading="eager"
+        fetchpriority="high"
         data-pin-media={pinImageUrl}
         data-pin-description={data.summary}
       />
       {data.credit && <figcaption>Photo: {data.credit}</figcaption>}
     </figure>
 
-    {data.event && (
-      <aside class="event" aria-label="Event">
-        <h2>{data.event.name}</h2>
-        <p>
-          <time datetime={data.event.date.toISOString()}>{formatDate(data.event.date)}</time>
-          {data.event.location && <> · {data.event.location}</>}
-        </p>
-      </aside>
-    )}
+    <div class="container story-body">
+      {data.event && (
+        <aside class="event" aria-label="Event">
+          <h2>{data.event.name}</h2>
+          <p>
+            <time datetime={data.event.date.toISOString()}>{formatDate(data.event.date)}</time>
+          </p>
+          {data.event.location && <p>{data.event.location}</p>}
+        </aside>
+      )}
 
-    <div class="prose">
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
+
+      {helpLinks.length > 0 && (
+        <section class="help" aria-labelledby="help-heading">
+          <h2 id="help-heading">How to help {data.charity.name}</h2>
+          <ul>
+            {helpLinks.map((l, i) => (
+              <li>
+                <a class:list={['button', { secondary: i > 0 }]} href={l.href} rel="noopener">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="story-end">
+        <ShareButtons
+          client:visible
+          pageUrl={pageUrl}
+          imageUrl={pinImageUrl}
+          description={data.summary}
+        />
+        <a href={withBase('/')}>More stories</a>
+      </div>
     </div>
-
-    {helpLinks.length > 0 && (
-      <section class="help" aria-labelledby="help-heading">
-        <h2 id="help-heading">How to help {data.charity.name}</h2>
-        <ul>
-          {helpLinks.map((l) => (
-            <li>
-              <a href={l.href} rel="noopener">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <ShareButtons
-      client:visible
-      pageUrl={pageUrl}
-      imageUrl={pinImageUrl}
-      description={data.summary}
-    />
-
-    <p>
-      <a href={withBase('/')}>&larr; More stories</a>
-    </p>
   </article>
 </BaseLayout>

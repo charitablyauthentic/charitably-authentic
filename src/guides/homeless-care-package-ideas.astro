@@ -1,0 +1,184 @@
+---
+import Checklist from '../components/Checklist.astro';
+import GuidePhoto from '../components/GuidePhoto.astro';
+import { photos } from './photos';
+
+const p = photos['homeless-care-package-ideas'];
+
+const checklist = [
+  {
+    name: 'Feet and warmth',
+    items: [
+      'New socks, two pairs',
+      'Bandages',
+      'Gloves and a hat in winter',
+      'Hand warmers in winter',
+    ],
+  },
+  {
+    name: 'Getting clean',
+    items: [
+      'Toothbrush and toothpaste',
+      'Soap or body wipes',
+      'Deodorant',
+      'Pads or tampons',
+      'Comb',
+      'Lip balm',
+    ],
+  },
+  {
+    name: 'Food and water',
+    items: [
+      'Sealed water',
+      'Soft snack bars',
+      'Peanut butter and crackers',
+      'Tuna or fruit with a pull tab',
+      'Plastic spoon and napkin',
+    ],
+  },
+  {
+    name: 'Useful extras',
+    items: [
+      'Gallon zip bag to hold it all',
+      'Bus pass or food gift card',
+      'Card with local help numbers',
+      'Short handwritten note',
+    ],
+  },
+];
+
+const skip = [
+  {
+    what: 'Hard or chewy food',
+    why: 'Jerky, hard granola bars and whole nuts hurt if you can’t get to a dentist.',
+  },
+  {
+    what: 'Anything that spoils or melts',
+    why: 'There’s no fridge, and chocolate won’t last a Texas afternoon.',
+  },
+  { what: 'Cans without a pull tab', why: 'Most people aren’t carrying a can opener.' },
+  {
+    what: 'Clothes in a guessed size',
+    why: 'Socks, hats and gloves fit nearly everyone. Pants don’t.',
+  },
+  {
+    what: 'Blades and matches',
+    why: 'They can be a safety problem. Pack razors only if a shelter asks for them.',
+  },
+  { what: 'Half-used toiletries', why: 'If you wouldn’t hand it to a friend, leave it out.' },
+];
+---
+
+<section id="start" class="container section guide-split">
+  <div class="prose">
+    <h2>Start with socks</h2>
+    <p>
+      New ones, two pairs if you can. Shelters say socks are what people ask for most. A street
+      doctor in Boston, David Munson, told his hospital’s magazine that something as simple as{' '}
+      <a href="https://healthcity.bmc.org/clean-socks-are-simple-way-reach-patients-experiencing-homelessness/">
+        clean socks can head off foot infections
+      </a>{' '}
+      that keep coming back.
+    </p>
+    <p>
+      After that, think about one ordinary day without a bathroom, a kitchen or a door that locks.
+      What would you want in your bag?
+    </p>
+    <p>
+      Put soap and food in separate bags, or the crackers will taste like shampoo. A gallon zip bag
+      on the outside keeps it all dry, and it’s still useful when everything else is gone.
+    </p>
+  </div>
+  <GuidePhoto photo={p.socks} class="guide-split-photo" sizes="(min-width: 60rem) 38vw, 100vw" />
+</section>
+
+<Checklist title="What to pack" groups={checklist} />
+
+<section class="well">
+  <div class="container guide-columns">
+    <h2>What to skip</h2>
+    <dl class="rows rows--pairs">
+      {skip.map((row) => (
+        <div>
+          <dt>{row.what}</dt>
+          <dd>{row.why}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="guide-intro">
+    <h2>Pack for the weather</h2>
+    <p class="lead">A bag that’s right in January is wrong in July.</p>
+  </div>
+  <GuidePhoto photo={p.packing} class="guide-wide" sizes="(min-width: 90rem) 1312px, 100vw" />
+  <div class="guide-pair">
+    <div>
+      <h3>When it’s hot</h3>
+      <p>
+        More water, electrolyte packets, sunscreen, a hat with a brim, wipes. Don’t leave the bags
+        in a hot car.
+      </p>
+    </div>
+    <div>
+      <h3>When it’s cold</h3>
+      <p>Gloves, a knit hat, hand warmers, a foil blanket, a rain poncho, thicker socks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="leaf-band">
+  <div class="container leaf-band-inner">
+    <h2>Call a shelter before you buy anything</h2>
+    <div>
+      <p class="lead">
+        They know what’s piling up and what ran out on Tuesday. If you’re not sure what to say, try
+        this:
+      </p>
+      <blockquote class="script">
+        Hi, a few of us want to put together care packages. What do you need most right now, and is
+        there anything you can’t take? When’s a good time to drop them off?
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="container section guide-columns guide-columns--three">
+  <h2>Handing them out</h2>
+  <div class="prose">
+    <h3>Through a shelter or outreach team</h3>
+    <p>
+      This is the easiest way to do it well. They already know people by name. Some cities ask for
+      it: Fort Worth{' '}
+      <a href="https://www.fortworthtexas.gov/change">
+        would rather you give through local organizations
+      </a>{' '}
+      than directly on the street. For Dallas, the city keeps{' '}
+      <a href="https://www.dallascitynews.net/office-of-homeless-solutions-resources">
+        a list of groups to give to
+      </a>
+      .
+    </p>
+  </div>
+  <div class="prose">
+    <h3>In person</h3>
+    <p>
+      Go with someone. Say hello and ask if they’d like one before you hold it out. If the answer is
+      no, that’s fine. If they feel like talking, stay a minute.
+    </p>
+    <p>Please don’t take a photo of anyone.</p>
+  </div>
+  <div class="prose">
+    <h3>Numbers for the card</h3>
+    <p>
+      <a href="tel:211">2-1-1</a> reaches local help with shelter and food in most of the country.
+      Veterans can call <a href="tel:+18774243838">877-424-3838</a> any hour, for free. It’s{' '}
+      <a href="https://department.va.gov/homeless/what-are-homeless-outreach-kits/">
+        the VA’s line for homeless veterans
+      </a>
+      .
+    </p>
+  </div>
+</section>

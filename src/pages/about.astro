@@ -4,25 +4,42 @@ import { SITE } from '../lib/site';
 ---
 
 <BaseLayout title="About" description={`Why ${SITE.name} exists and how stories are shared.`}>
-  <article class="prose narrow">
-    <h1>About</h1>
-    <p>
-      Most of the good in a community happens quietly. A few people notice a need, show up, and keep
-      showing up. There is rarely a gala or a press release. {SITE.name} is a small effort to point
-      a little light at that work.
-    </p>
-    <p>
-      It isn't about any one person, including whoever is writing this. Nobody here is perfect. The
-      point is simple: it is one thing to believe there are good people doing good things, and
-      another thing to see it.
-    </p>
-    <h2>How stories are shared</h2>
-    <ul>
-      <li>Every story is shared with the charity's permission.</li>
-      <li>Charities tell us what they want highlighted, and what they would rather leave out.</li>
-      <li>If a charity wants to see a story before it goes up, it waits for their okay.</li>
-      <li>We link to the charity directly. We don't collect donations on anyone's behalf.</li>
-    </ul>
-    <p>We are starting in {SITE.region} and hope to grow from there.</p>
+  <article>
+    <header class="field page-head">
+      <div class="container">
+        <h1>About</h1>
+        <p class="lead">
+          Most of the good in a community happens quietly. A few people notice a need, show up, and
+          keep showing up. There is rarely a gala or a press release. {SITE.name} is a small effort
+          to point a little light at that work.
+        </p>
+      </div>
+    </header>
+
+    <div class="container section belief">
+      <p class="belief-note">
+        It isn’t about any one person, including whoever is writing this. Nobody here is perfect.
+        The point is simple:
+      </p>
+      <p class="statement">
+        it is one thing to believe there are good people doing good things, and another thing to see
+        it.
+      </p>
+    </div>
+
+    <section class="well">
+      <div class="container promises">
+        <h2>How stories are shared</h2>
+        <ul class="promises-list">
+          <li>Every story is shared with the charity’s permission.</li>
+          <li>
+            Charities tell us what they want highlighted, and what they would rather leave out.
+          </li>
+          <li>If a charity wants to see a story before it goes up, it waits for their okay.</li>
+          <li>We link to the charity directly. We don’t collect donations on anyone’s behalf.</li>
+        </ul>
+        <p class="promises-close">We are starting in {SITE.region} and hope to grow from there.</p>
+      </div>
+    </section>
   </article>
 </BaseLayout>

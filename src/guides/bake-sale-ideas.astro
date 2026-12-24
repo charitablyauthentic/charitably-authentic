@@ -1,0 +1,216 @@
+---
+import Checklist from '../components/Checklist.astro';
+import GuidePhoto from '../components/GuidePhoto.astro';
+import { photos } from './photos';
+
+const p = photos['bake-sale-ideas'];
+
+const prices = [
+  { item: 'Cookie', each: '$2', bundle: '$10 a dozen' },
+  { item: 'Brownie or bar', each: '$2 or $3', bundle: '$10 for a box of four or five' },
+  { item: 'Cupcake or muffin', each: '$3', bundle: '$15 for six' },
+  { item: 'Slice of cake or pie', each: '$4', bundle: '$20 whole' },
+  { item: 'Loaf of banana bread', each: '$2 a slice', bundle: '$10 a loaf' },
+];
+
+const checklist = [
+  {
+    name: 'A week before',
+    items: [
+      'Permission for the spot, in writing',
+      'Sign-up list with a mix of treats',
+      'Bakers know to list every ingredient',
+      'Posts and flyers up',
+    ],
+  },
+  {
+    name: 'For the table',
+    items: [
+      'Folding table and plain cloth',
+      'Boxes or stands for height',
+      'Signs, tape and a thick marker',
+      'Tongs, napkins and bags',
+      'Shade or a canopy if you’re outside',
+    ],
+  },
+  {
+    name: 'For the money',
+    items: [
+      '$40 in ones and fives',
+      'Cash box that stays with one person',
+      'QR code to pay by phone',
+      'Donation jar',
+    ],
+  },
+  {
+    name: 'For afterward',
+    items: [
+      'Trash bags and paper towels',
+      'A plan for leftovers',
+      'Thank-you to the host',
+      'The total, posted that night',
+    ],
+  },
+];
+---
+
+<section id="start" class="container section guide-split">
+  <div class="prose">
+    <h2>Get the spot and the mix right</h2>
+    <p>
+      Go where people already are. After a church service, outside a hardware store, next to a kids’
+      game. Ask the host early and get the yes in writing.
+    </p>
+    <p>
+      Then pass around a sign-up list with slots on it. Without one you’ll get nine plates of
+      brownies.
+    </p>
+    <ul>
+      <li>Cookies and bars, about half the table</li>
+      <li>Two or three whole cakes or pies</li>
+      <li>Something without nuts and something without gluten</li>
+      <li>Loaves people can take home for tomorrow</li>
+    </ul>
+    <p>
+      Skip anything that needs a fridge. Cream pies and cheesecake are hard to keep safe on a
+      folding table.
+    </p>
+  </div>
+  <GuidePhoto photo={p.baking} class="guide-split-photo" sizes="(min-width: 60rem) 38vw, 100vw" />
+</section>
+
+<section class="well">
+  <div class="container">
+    <div class="guide-intro">
+      <h2>What to charge</h2>
+      <p class="lead">
+        Stay in whole dollars so nobody is digging for quarters. Check what the nearest bakery asks
+        and come in a dollar or so under.
+      </p>
+    </div>
+    <div class="table-wrap">
+      <table class="guide-table guide-table--prices">
+        <thead>
+          <tr>
+            <th scope="col">Treat</th>
+            <th scope="col">One</th>
+            <th scope="col">To take home</th>
+          </tr>
+        </thead>
+        <tbody>
+          {prices.map((row) => (
+            <tr>
+              <th scope="row">{row.item}</th>
+              <td data-label="One">{row.each}</td>
+              <td data-label="To take home">{row.bundle}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="guide-note">
+      These are starting points, not rules. The cookie and cake prices come from{' '}
+      <a href="https://www.tastingtable.com/1863926/pricing-tip-bake-sale/">Tasting Table</a>, which
+      also points out that six slices at $4 bring in more than one cake at $20. The rest are
+      estimates in the same range.
+    </p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="guide-intro">
+    <h2>Set up the table</h2>
+    <p class="lead">People buy what they can see from ten feet away.</p>
+  </div>
+  <GuidePhoto photo={p.table} class="guide-wide" sizes="(min-width: 90rem) 1312px, 100vw" />
+  <ol class="guide-steps">
+    <li>
+      <h3>Build some height</h3>
+      <p>Put sturdy boxes under the cloth at the back. Whole cakes go up there.</p>
+    </li>
+    <li>
+      <h3>Wrap singles</h3>
+      <p>One or two to a bag. It’s cleaner, and it’s quicker when there’s a line.</p>
+    </li>
+    <li>
+      <h3>Hold some back</h3>
+      <p>Refill from under the table so it never looks picked over.</p>
+    </li>
+    <li>
+      <h3>Money at the end</h3>
+      <p>One person takes money, another handles food. Put the jar by the cash box.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="well">
+  <div class="container">
+    <div class="guide-intro">
+      <h2>Three signs worth making</h2>
+      <p class="lead">Thick marker, few words. Borrow these.</p>
+    </div>
+    <ul class="signs">
+      <li>
+        <p class="sign">Every cookie helps fill the pantry on Elm Street</p>
+        <p>Say where the money goes. Put this one highest, and use your own cause.</p>
+      </li>
+      <li>
+        <p class="sign">
+          <span class="line">Cookies $2 </span>
+          <span class="line">Slices $4 </span>
+          <span class="line">Whole cakes $20</span>
+        </p>
+        <p>One price list, big enough to read from the back of the line.</p>
+      </li>
+      <li>
+        <p class="sign">Baked in home kitchens. Ask us about nuts, milk, eggs and wheat.</p>
+        <p>Then label each item too, so nobody has to guess.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="container section guide-columns">
+  <h2>Labels and rules</h2>
+  <div class="prose">
+    <h3>Allergens to list</h3>
+    <p>
+      The FDA names{' '}
+      <a href="https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen">
+        nine major ones
+      </a>
+      : milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soy and sesame. Ask each baker to
+      tape a card with the ingredients to the plate.
+    </p>
+  </div>
+  <div class="prose">
+    <h3>If you’re in Texas</h3>
+    <p>
+      The state’s home-baking rules{' '}
+      <a href="https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/texas-cottage-food-production">
+        now cover nonprofits too
+      </a>
+      , and they say what goes on a label. Baked goods a nonprofit sells{' '}
+      <a href="https://comptroller.texas.gov/taxes/publications/96-122.php">
+        aren’t taxed if you don’t hand out forks
+      </a>
+      . Napkins are fine.
+    </p>
+    <p>
+      Other states differ, and so do venues. Some only allow food from a licensed kitchen, so ask
+      before anyone turns on an oven.
+    </p>
+  </div>
+</section>
+
+<section class="leaf-band">
+  <div class="container leaf-band-inner">
+    <h2>In the last half hour, stop charging</h2>
+    <p class="lead">
+      Swap the price list for “pay what you like.” You’ll clear the table, and some people will give
+      more than you would have asked.
+    </p>
+  </div>
+</section>
+
+<Checklist title="Bake sale checklist" groups={checklist} />

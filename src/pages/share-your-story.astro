@@ -7,31 +7,39 @@ import { SITE } from '../lib/site';
   title="For charities"
   description="Run or volunteer with a small charity? Here is how we can share your story."
 >
-  <article class="prose narrow">
-    <h1>For charities</h1>
-    <p>
-      If you run or volunteer with a small, local charity, we would be glad to share what you do. It
-      costs nothing and takes very little of your time.
-    </p>
-    <h2>How it works</h2>
-    <ol>
-      <li>Send whatever you already have: photos, short videos, a few words about your work.</li>
-      <li>Tell us what you want highlighted, and anything you would rather we left out.</li>
-      <li>We put the story together. If you'd like to see it first, just say so.</li>
-      <li>It goes up here and on Pinterest, with links straight to you.</li>
-    </ol>
-    <p>
-      Only share photos of people who are comfortable being shown. You can ask us to take a story
-      down at any time.
-    </p>
-    {SITE.contactEmail ? (
-      <p>
-        <a class="button" href={`mailto:${SITE.contactEmail}?subject=Our%20story`}>
-          Get in touch
-        </a>
-      </p>
-    ) : (
-      <p class="muted">Contact details coming soon.</p>
-    )}
+  <article>
+    <header class="field page-head">
+      <div class="container">
+        <h1>For charities</h1>
+        <p class="lead">
+          If you run or volunteer with a small, local charity, we would be glad to share what you
+          do. It costs nothing and takes very little of your time.
+        </p>
+        {SITE.contactEmail ? (
+          <a class="button" href={`mailto:${SITE.contactEmail}?subject=Our%20story`}>
+            Get in touch
+          </a>
+        ) : (
+          <p>Contact details coming soon.</p>
+        )}
+      </div>
+    </header>
+
+    <section class="container section steps">
+      <h2>How it works</h2>
+      <ol class="steps-list">
+        <li>Send whatever you already have: photos, short videos, a few words about your work.</li>
+        <li>Tell us what you want highlighted, and anything you would rather we left out.</li>
+        <li>We put the story together. If you’d like to see it first, just say so.</li>
+        <li>It goes up here and on Pinterest, with links straight to you.</li>
+      </ol>
+    </section>
+
+    <div class="leaf-band">
+      <div class="container leaf-band-inner">
+        <p class="statement">You can ask us to take a story down at any time.</p>
+        <p class="lead">Only share photos of people who are comfortable being shown.</p>
+      </div>
+    </div>
   </article>
 </BaseLayout>
